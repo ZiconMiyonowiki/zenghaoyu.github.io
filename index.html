@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曾昊禹 · Haoyu Zeng | Independent Researcher</title>
+<meta name="description" content="曾昊禹，独立研究者，研究兴趣为模态逻辑与模型论。Haoyu Zeng — Independent researcher interested in modal logic and model theory.">
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(90%,1000px);background:#f9f8f3;color:#182e38;font:16px/1.6 Georgia,'Songti SC',SimSun,serif}header,footer,section,nav{display:flex;align-items:center;justify-content:space-between;gap:20px}header,footer,h2,small{font:14px/1.6 Arial,'Microsoft YaHei',sans-serif}header,footer{padding:24px 0}header{border-bottom:2px solid}strong{font: bold 26px Georgia;letter-spacing:-1px}a{color:#12655e;text-decoration:none}a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:5px}section{padding:38px 0;border-bottom:1px solid #bfcbc5}section:first-child{padding:60px 0}h1,p,h2{margin:0}h1{font-size:clamp(48px,7vw,82px);line-height:1.2;font-weight:normal;letter-spacing:.06em}h1 span{display:block;font-size:.72em;letter-spacing:-.035em}p{margin-top:20px;color:#476068;font-size:18px}svg{width:42%;color:#12655e}h2{color:#12655e;letter-spacing:.1em}small{display:block;letter-spacing:.06em;color:#50666c}article{width:62%;font-size:23px}article div{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}article a{display:block;width:fit-content;font-size:clamp(16px,3vw,21px);overflow-wrap:anywhere}article a+a{margin-top:6px}footer{flex-wrap:wrap;color:#50666c}@media(max-width:680px){section{align-items:start;flex-direction:column;padding:26px 0}section:first-child{padding:36px 0}svg{width:85%;align-self:center;max-width:300px}article{width:100%}p{font-size:16px}nav{gap:14px}footer{gap:8px}}
+details{border-bottom:1px solid #bfcbc5;padding:18px 0}summary{cursor:pointer;display:flex;align-items:center;gap:16px;color:#12655e;font-size:21px;list-style:none}summary::-webkit-details-marker{display:none}summary span{font:14px Arial,sans-serif;color:#476068}summary:after{content:'+';margin-left:auto}details[open] summary:after{content:'−'}details div,details>small{padding:12px 0 0 20px;overflow-wrap:anywhere}details div{font-size:19px}
+</style>
+</head>
+<body>
+<header><strong>HZ<span style="color:#c2643b">.</span></strong><nav><a href="#research">研究兴趣</a><a href="#contact">联系方式</a><a href="https://github.com/ZiconMiyonowiki">GitHub ↗</a></nav></header>
+<main>
+<section><div><h1>曾昊禹<span lang="en">Haoyu Zeng</span></h1><p>独立研究者 · <span lang="en">Independent Researcher</span></p></div>
+<svg viewBox="0 0 380 220" role="img" aria-label="有限抽象辩论框架：论证 a 与 b 相互攻击，b、c、d 构成攻击环，e 攻击 c。">
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#cdd9d2"/></pattern><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="currentColor"/></marker></defs>
+<rect width="380" height="220" fill="url(#dots)"/>
+<g fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)"><path d="M53 93 Q75 43 115 45"/><path d="M126 64 Q105 107 66 108"/><path d="M157 45 H223"/><path d="M236 64 L201 154"/><path d="M182 155 L146 66"/><path d="M318 97 L264 58"/></g>
+<g fill="#f9f8f3" stroke="currentColor" stroke-width="1.6"><circle cx="45" cy="110" r="19"/><circle cx="136" cy="45" r="19"/><circle cx="245" cy="45" r="19"/><circle cx="191" cy="175" r="19"/><circle cx="335" cy="110" r="19" fill="#fae9da" stroke="#c2643b"/></g>
+<g fill="#182e38" text-anchor="middle" font-size="23" font-style="italic"><text x="45" y="116">a</text><text x="136" y="51">b</text><text x="245" y="51">c</text><text x="191" y="181">d</text><text x="335" y="116">e</text></g></svg></section>
+<section id="research"><h2>研究兴趣<small>Research interests</small></h2><article><div><span>模态逻辑<small>Modal Logic</small></span><span>模型论<small>Model Theory</small></span></div></article></section>
+<details id="publications"><summary>Publications <span>学术论文</span></summary></details>
+<details id="preprints"><summary>Preprints <span>预印本</span></summary></details>
+<details id="notes"><summary>Research Notes <span>研究笔记</span></summary></details>
+<details id="talks"><summary>Talks <span>学术报告</span></summary></details>
+<details id="cv"><summary>CV <span>个人简历</span></summary></details>
+<script src="content.js"></script>
+<script>
+for(const panel of document.querySelectorAll('details')){
+  const rows=window.academic?.[panel.id];
+  if(!rows?.length){
+    const hint=document.createElement('small');
+    hint.textContent=rows?'暂无内容 · No entries yet':'内容未加载 · Content unavailable';
+    panel.append(hint);
+    continue;
+  }
+  panel.open=true;
+  for(const [title,info,url] of rows){
+    const entry=document.createElement('div');
+    const name=document.createElement(url?'a':'span');
+    name.textContent=title;
+    if(url) name.href=url;
+    const meta=document.createElement('small');
+    meta.textContent=info;
+    entry.append(name,meta);
+    panel.append(entry);
+  }
+}
+</script>
+<section id="contact"><h2>联系方式<small>Contact</small></h2><article><a href="mailto:1230509007@cnu.edu.cn">1230509007@cnu.edu.cn</a><a href="mailto:2500935033@stu.pku.edu.cn">2500935033@stu.pku.edu.cn</a><a href="mailto:zenghaoyu.wo@outlook.com">zenghaoyu.wo@outlook.com</a></article></section>
+</main><footer>© Haoyu Zeng<a href="https://orcid.org/0009-0001-1218-7402">ORCID · 0009-0001-1218-7402 ↗</a></footer>
+</body></html>
